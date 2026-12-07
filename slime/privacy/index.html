@@ -13,11 +13,11 @@
     <div class="wrap legal">
       <p class="eyebrow">슬라임 - 음성 비서</p>
       <h1>개인정보 처리방침</h1>
-      <p class="lead">바리온랩스(Baryon Labs, 이하 "회사")는 iPhone 앱 "슬라임 - 음성 비서"(이하 "앱")를 이용하는 분의 개인정보를 아래와 같이 처리합니다.</p>
-      <p class="muted">시행일: 2026-12-07</p>
+      <p class="lead">바리온랩스(Baryon Labs, 이하 "회사")는 iPhone·Android 앱 "슬라임 - 음성 비서"(이하 "앱")를 이용하는 분의 개인정보를 아래와 같이 처리합니다.</p>
+      <p class="muted">시행일: 2026-12-08 (이전 버전: 2026-12-07, iPhone만 다룸)</p>
 
       <h2>1. 앱이 다루는 정보와 보내는 곳</h2>
-      <p>앱은 이용자가 설정에 입력한 서버(Baryon AX 게이트웨이) 한 곳하고만 통신합니다. 이 서버는 대개 이용자의 회사가 직접 운영하며, 그 경우 회사는 아래 정보를 받지 않습니다.</p>
+      <p>앱은 이용자가 설정에 입력한 서버(Baryon AX 게이트웨이) 한 곳하고만 통신합니다(이용자가 오프라인 브레인 모델을 받을 때의 Hugging Face만 예외). 이 서버는 대개 이용자의 회사가 직접 운영하며, 그 경우 회사는 아래 정보를 받지 않습니다.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>정보</th><th>언제</th><th>어디로, 무엇에</th></tr></thead>
@@ -29,26 +29,43 @@
             <tr><td>기기 토큰</td><td>연결할 때마다</td><td>설정한 서버, 인증</td></tr>
             <tr><td>대략적인 위치(약 1km로 반올림한 위도·경도와 시·구·동 이름)</td><td>"여기 날씨"처럼 현재 위치가 필요한 것을 물을 때만, 앱을 사용하는 동안</td><td>설정한 서버를 거쳐 이용자의 비서, 그 요청 처리(아래 참고)</td></tr>
             <tr><td>연락처 한 명의 이름, 번호 종류, 가운데를 가린 번호(예: "엄마 · 휴대전화 010-••••-4821")</td><td>"엄마한테 전화해 줘"처럼 전화·문자·연락처 찾기를 부탁할 때만</td><td>설정한 서버를 거쳐 이용자의 비서, 누구인지 말해 주는 데(아래 참고)</td></tr>
+            <tr><td>오프라인 브레인 모델 파일 요청(개인정보 없음)</td><td>이용자가 설정 › 오프라인 브레인에서 받기를 누를 때만</td><td>Hugging Face(huggingface.co), 모델 파일 내려받기(아래 참고)</td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>위치.</strong> 앱은 이용자가 "여기 날씨"처럼 현재 위치가 필요한 것을 물을 때만, 앱을 사용하는 동안에만 위치를 한 번 확인합니다. 처음 필요할 때 iPhone이 "앱을 사용하는 동안" 허용할지 묻습니다. 위도·경도는 소수 둘째 자리(약 1km)로 반올림해 시·구·동 이름(도로명·번지 없음)과 함께 이용자의 비서에게만 보내며, 날씨를 찾을 때는 반올림한 지점만 날씨 정보 서비스(Open-Meteo)에 전달됩니다. 위치는 저장하거나 기록(로그)에 남기지 않으며, 앱이 백그라운드에서 위치를 쓰는 일은 없습니다. 앱의 설정 › 폰 기능 › 현재 위치에서 끌 수 있습니다.</p>
+      <p><strong>위치.</strong> 앱은 이용자가 "여기 날씨"처럼 현재 위치가 필요한 것을 물을 때만, 앱을 사용하는 동안에만 위치를 한 번 확인합니다. 처음 필요할 때 폰이 "앱을 사용하는 동안" 허용할지 묻습니다. 위도·경도는 소수 둘째 자리(약 1km)로 반올림해 시·구·동 이름(도로명·번지 없음)과 함께 이용자의 비서에게만 보내며, 날씨를 찾을 때는 반올림한 지점만 날씨 정보 서비스(Open-Meteo)에 전달됩니다. 위치는 저장하거나 기록(로그)에 남기지 않으며, 앱이 백그라운드에서 위치를 쓰는 일은 없습니다. 앱의 설정 › 폰 기능 › 현재 위치에서 끌 수 있습니다.</p>
       <p><strong>연락처.</strong> 연락처는 폰 안에서만 찾습니다. 이용자가 "엄마한테 전화해 줘", "아내한테 문자 보내 줘"처럼 부탁할 때만, 처음 필요할 때 iPhone이 연락처 접근을 허용할지 묻습니다. 서버와 비서에는 찾은 한 명의 이름, 번호 종류(휴대전화·직장 등), 가운데를 가린 번호만 보내며, 주소록 자체는 폰 밖으로 나가지 않습니다. 전체 전화번호는 이용자가 카드를 누른 뒤 iPhone의 전화 화면이나 메시지 앱에만 전달되고, 서버로 보내거나 저장하거나 기록(로그)에 남기지 않습니다. 전화는 이용자가 카드를 누르고 iPhone이 한 번 더 확인한 뒤에만 걸리고, 문자는 내용이 채워진 메시지 앱이 열릴 뿐 보내기는 이용자가 직접 누릅니다. Slack 등 다른 기기에서 온 요청으로는 연락처를 찾을 수 없습니다. 앱의 설정 › 폰 기능 › 전화, 문자에서 끌 수 있습니다.</p>
+      <p><strong>연락처(Android).</strong> Android 앱은 연락처·전화·문자 권한을 요청하지 않습니다. 이용자가 Android의 연락처 선택 화면에서 직접 고른 한 명의 정보만 앱에 전달되고, 서버와 비서에는 위와 같이 이름, 번호 종류, 가운데를 가린 번호만 보냅니다. 전화는 번호가 채워진 전화 앱이 열리고 통화 버튼은 이용자가 누르며, 문자는 내용이 채워진 메시지 앱이 열리고 보내기는 이용자가 누릅니다.</p>
+      <p><strong>오프라인 브레인.</strong> 이용자가 켜고 모델을 받은 경우, 서버에 닿지 않을 때 폰 안의 작은 언어 모델(Qwen3.5)이 입력한 글에 답합니다. 이때 질문과 최근 대화는 폰 안에서만 처리되고 어디로도 보내지 않습니다. 모델 파일은 받기를 누를 때 Hugging Face에서 내려받으며(Wi-Fi에서 받으며, 모바일 데이터면 먼저 묻습니다), 이 요청에는 개인정보가 담기지 않지만 Hugging Face는 일반 웹 접속처럼 IP 주소 등 접속 정보를 받습니다. 모델 파일은 앱 폴더에 백업에서 제외해 두며, 설정 › 오프라인 브레인에서 지울 수 있습니다.</p>
       <p>앱은 정확한 위치나 백그라운드 위치, 주소록 전체나 전체 전화번호, 광고 식별자, 사용 통계, 오류 보고를 수집하지 않으며, 광고나 외부 분석 도구를 쓰지 않습니다.</p>
 
       <h2>2. 기기에만 저장되는 정보</h2>
       <ul>
-        <li>대화 기록(최근 200개)과 기기 토큰: 이 기기의 키체인에 저장되며 백업·동기화되지 않습니다.</li>
-        <li>비밀 금고의 값: 이 기기의 키체인에 생체 인증과 묶여 저장되며 어디로도 보내지 않습니다.</li>
-        <li>서버 주소: 앱 설정에 저장됩니다.</li>
+        <li>대화 기록(최근 200개)과 기기 토큰: iPhone은 이 기기의 키체인에, Android는 이 기기의 Android Keystore 키로 암호화해 저장합니다. 다른 기기에서는 읽을 수 없습니다.</li>
+        <li>비밀 금고의 값: 이 기기의 키체인(iPhone) 또는 Keystore(Android)에 생체 인증과 묶여 저장되며 어디로도 보내지 않습니다.</li>
+        <li>서버 주소와 앱 설정: 앱 설정에 저장됩니다. Android의 자동 백업을 켠 경우 이 설정은 이용자의 Google 백업에 포함될 수 있지만, 위의 암호화된 정보는 복원해도 다른 기기에서 읽을 수 없습니다.</li>
+        <li>오프라인 브레인 모델 파일: 앱 폴더, 백업 제외.</li>
       </ul>
       <p>앱을 삭제하면 기기에 저장된 정보도 함께 지워집니다. 설정 › 대화 내역 지우기로 대화를 지울 수 있습니다.</p>
+      <p><strong>대화 내보내기.</strong> 설정 › 고급 › 대화 내보내기를 누르면 대화 기록이 이용자가 고른 곳(파일 앱, 다운로드, 클라우드 드라이브 등)에 파일 하나로 저장됩니다. 이 파일은 암호화되지 않으며, 비밀 금고, 기기 토큰, 서버 주소 등 설정, 사진 파일은 들어가지 않습니다. 파일은 회사로 보내지지 않고, 보관과 삭제는 이용자가 관리합니다. 대화 가져오기는 이용자가 고른 파일 하나만 읽습니다.</p>
 
       <h2>3. 회사가 운영하는 체험 서버</h2>
       <p>회사는 앱 심사와 체험을 위해 예시 답변만 하는 체험 서버를 운영합니다. 체험 서버에 연결하면 1항의 정보가 회사 서버로 전송되며, 음성은 글로 바꾼 직후, 글과 사진은 답한 직후 버리고 저장하지 않습니다. 체험 서버는 메일, 일정, 파일 등 어떤 실제 서비스에도 연결되어 있지 않습니다. 회사는 이 정보를 판매하거나 광고에 쓰지 않으며, 법령에 따른 경우를 빼고 제3자에게 제공하지 않습니다. 체험 서버는 Cloudflare를 거쳐 연결되며, Cloudflare는 연결을 전달하는 동안만 통신을 처리합니다.</p>
 
       <h2>4. 권한</h2>
-      <p>마이크(통화·받아쓰기), 카메라·사진(사진 보내기), 로컬 네트워크(사내 서버 연결), Face ID(비밀 금고), 알림·알람(비서가 맞춘 알림과 모닝콜), 위치(앱을 사용하는 동안, "여기 날씨" 같은 요청), 연락처("엄마한테 전화해 줘" 같은 요청)를 각 기능을 쓸 때만 요청합니다. iPhone 설정에서 언제든 끌 수 있습니다.</p>
+      <p><strong>iPhone.</strong> 마이크(통화·받아쓰기), 카메라·사진(사진 보내기), 로컬 네트워크(사내 서버 연결), Face ID(비밀 금고), 알림·알람(비서가 맞춘 알림과 모닝콜), 위치(앱을 사용하는 동안, "여기 날씨" 같은 요청), 연락처("엄마한테 전화해 줘" 같은 요청)를 각 기능을 쓸 때만 요청합니다. iPhone 설정에서 언제든 끌 수 있습니다.</p>
+      <p><strong>Android.</strong> 앱이 쓰는 권한과 이유입니다. 설정 › 애플리케이션 › 슬라임에서 언제든 끌 수 있습니다.</p>
+      <ul>
+        <li>마이크, 포그라운드 서비스(마이크·전화): 비서와 통화, 받아쓰기, 화면이 꺼져도 이어지는 통화와 긴 녹음.</li>
+        <li>자체 관리 통화, 블루투스 연결: 비서와의 통화를 차량 블루투스가 전화처럼 다루게 합니다.</li>
+        <li>알림, 정확한 알람, 전체 화면 알림, 포그라운드 서비스(미디어 재생), 부팅 후 실행: 비서가 맞춘 알림과 모닝콜을 제시간에 울리고 잠금 화면 위에 보여 주며, 폰을 다시 켜면 알람을 다시 맞춥니다.</li>
+        <li>포그라운드 서비스(특수 용도), 배터리 최적화 예외: Google 푸시(FCM) 대신 이용자가 설정한 서버와 연결을 유지해 알림을 받습니다.</li>
+        <li>위치(대략·정확, 앱을 사용하는 동안만): "여기 날씨" 같은 요청. 백그라운드 위치 권한은 없습니다.</li>
+        <li>생체 인증: 비밀 금고 잠금 해제.</li>
+        <li>인터넷, 네트워크 상태: 서버 연결, 모델 파일을 Wi-Fi에서만 받기.</li>
+        <li>카메라·사진은 Android의 사진 선택·카메라 화면을 쓰므로 별도 권한을 요청하지 않습니다.</li>
+      </ul>
+      <p>Android 앱은 연락처, 전화 걸기, 통화 기록, 문자 읽기·보내기, 접근성 서비스, 알림 읽기 권한을 쓰지 않습니다. Google Play로 받은 앱에는 다른 앱(APK)을 설치하는 권한(REQUEST_INSTALL_PACKAGES)이 없고, 업데이트는 Google Play로만 받습니다. 회사가 직접 배포한 설치 파일(APK) 버전은 새 버전이 있을 때 이용자가 확인한 뒤 Android 설치 화면으로만 업데이트합니다.</p>
 
       <h2>5. 아동</h2>
       <p>앱은 업무용이며 만 14세 미만 아동을 대상으로 하지 않습니다.</p>
@@ -64,13 +81,17 @@
 
       <h2 lang="en" id="en">Privacy policy (English)</h2>
       <div lang="en">
-        <p>Effective: 2026-12-07</p>
-        <p><strong>What the app sends, and where.</strong> The app talks only to the server (a Baryon AX gateway) entered in its settings, usually run by your own company; then Baryon Labs receives nothing. It sends microphone audio during a call or dictation (for speech recognition), messages you type and your answers, photos you choose to send, call settings, a device token for authentication, an approximate location when you ask for one (see Location below), and one contact’s name with a masked number when you ask to call or text someone (see Contacts below). It does not collect precise or background location, the address book or full phone numbers, advertising identifiers, usage statistics or crash reports, and contains no ads or third-party analytics.</p>
+        <p>Effective: 2026-12-08 (previous version 2026-12-07, iPhone only). This policy covers the iPhone and Android apps.</p>
+        <p><strong>What the app sends, and where.</strong> The app talks only to the server (a Baryon AX gateway) entered in its settings, usually run by your own company; then Baryon Labs receives nothing. It sends microphone audio during a call or dictation (for speech recognition), messages you type and your answers, photos you choose to send, call settings, a device token for authentication, an approximate location when you ask for one (see Location below), one contact’s name with a masked number when you ask to call or text someone (see Contacts below), and nothing else. The only other connection is to Hugging Face, when you choose to download the offline model (see Offline brain below). It does not collect precise or background location, the address book or full phone numbers, advertising identifiers, usage statistics or crash reports, and contains no ads or third-party analytics.</p>
         <p><strong>Location.</strong> The app checks your location once, only when you ask for something that needs it (such as “weather here”) and only while you are using the app; iPhone asks “While Using the App” the first time. Latitude and longitude are rounded to two decimals (about 1 km) and sent, with the district name (no street or number), only to your own secretary; for weather, only the rounded point goes to the weather service (Open-Meteo). Location is not stored or logged, and the app never uses location in the background. You can turn it off in the app under 설정 › 폰 기능 › 현재 위치.</p>
         <p><strong>Contacts.</strong> Contacts are looked up on the phone only, when you ask to call, text or find someone (such as “call Mom”); iPhone asks for contacts access the first time. Only the one matching name, the number’s label (mobile, work …) and a masked number are sent to the server and your secretary; your address book never leaves the phone. The full number goes only to iPhone’s call screen or Messages after you tap the card, and is never sent to a server, stored or logged. A call is placed only after you tap and iPhone confirms; for a text, Messages opens with the message filled in and you press send yourself. Requests from another device (such as Slack) cannot look up contacts. You can turn this off in the app under 설정 › 폰 기능 › 전화, 문자.</p>
-        <p><strong>What stays on the device.</strong> The conversation (last 200 messages) and the device token are kept in this device's Keychain, not backed up or synced. Secret vault values are kept in the Keychain bound to biometrics and never sent. Deleting the app deletes them.</p>
+        <p><strong>Contacts on Android.</strong> The Android app asks for no contacts, phone or SMS permission. Only the one person you pick in Android’s contact picker reaches the app, and only the name, the number’s label and a masked number go to the server and your secretary. For a call the dialer opens with the number and you press call; for a text the messages app opens filled in and you press send.</p>
+        <p><strong>Offline brain.</strong> If you turn it on and download a model, a small language model on the phone (Qwen3.5) answers typed messages when the server cannot be reached. Your question and the recent conversation are then processed on the phone only and sent nowhere. The model file is downloaded from Hugging Face when you press 받기 (on Wi-Fi; on mobile data the app asks first). The request carries no personal information, but Hugging Face receives the usual connection data such as your IP address. The file is kept in the app’s folder, excluded from backups, and can be deleted under 설정 › 오프라인 브레인.</p>
+        <p><strong>What stays on the device.</strong> The conversation (last 200 messages) and the device token are kept in this device's Keychain (iPhone) or encrypted with this device’s Android Keystore key (Android); no other device can read them. Secret vault values are kept bound to biometrics and never sent. The server address and app settings are kept in the app’s settings; on Android, if you use Android backup, these settings may be included in your Google backup, but the encrypted items above cannot be read on another device. Deleting the app deletes all of this.</p>
+        <p><strong>Exporting the conversation.</strong> 설정 › 고급 › 대화 내보내기 saves the conversation as one file in a place you choose (Files, Downloads, a cloud drive …). The file is not encrypted and holds no vault values, device token, server address or other settings, and no photo files. It is not sent to us; keeping or deleting it is up to you. 대화 가져오기 reads only the one file you pick.</p>
         <p><strong>Our demo server.</strong> Baryon Labs runs a demo server, with sample answers only, for App Review and trials. When you connect to it, the information above reaches our server; speech is discarded once transcribed, and text and photos once answered. Nothing is stored, and the demo server is not connected to any real mail, calendar or file service. We do not sell this information or use it for advertising, and do not share it except where the law requires. The demo server is reached through Cloudflare, which handles the traffic only to deliver it.</p>
-        <p><strong>Permissions.</strong> Microphone, camera and photos, local network, Face ID, notifications and alarms (the reminders and wake-up alarms the secretary sets), location while using the app, and contacts are requested only for the feature that needs them and can be turned off in iPhone Settings.</p>
+        <p><strong>Permissions on iPhone.</strong> Microphone, camera and photos, local network, Face ID, notifications and alarms (the reminders and wake-up alarms the secretary sets), location while using the app, and contacts are requested only for the feature that needs them and can be turned off in iPhone Settings.</p>
+        <p><strong>Permissions on Android.</strong> Microphone and microphone/phone-call foreground services (calls with the secretary, dictation, calls and long recordings that continue with the screen off); self-managed calls and Bluetooth connect (the car’s Bluetooth treats the call like a phone call); notifications, exact alarms, full-screen notifications, a media-playback foreground service and start after reboot (reminders and wake-up alarms ring on time, over the lock screen, and are set again after a restart); a special-use foreground service and an exception from battery optimisation (a connection to your own server for notifications instead of Google push); location while using the app only (no background location); biometrics (the vault); internet and network state (the server, and model downloads on Wi-Fi). Camera and photos use Android’s own picker and camera screens. The Android app does not use contacts, calling, call log, SMS, accessibility or notification-listener permissions. The app from Google Play cannot install other apps (no REQUEST_INSTALL_PACKAGES) and is updated by Google Play only; the APK we distribute directly updates only through Android’s installer after you confirm. You can turn permissions off under Settings › Apps › 슬라임.</p>
         <p><strong>Children.</strong> The app is a work tool and not directed at children under 14.</p>
         <p><strong>Contact.</strong> Privacy officer: Baryon Labs (바리온랩스) · <a class="text-link" href="mailto:martin@baryon.ai">martin@baryon.ai</a>. Changes are announced on this page with a new effective date.</p>
       </div>
