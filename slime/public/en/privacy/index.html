@@ -16,18 +16,18 @@
     <div class="wrap legal">
       <p class="eyebrow">Slime - Voice Secretary</p>
       <h1>Privacy policy</h1>
-      <p class="muted"><strong>Draft, pending owner and legal review. Values in [square brackets] are filled in before launch.</strong></p>
       <p class="muted"><a class="text-link" href="../../../../slime/public/privacy/" hreflang="ko" lang="ko">한국어</a></p>
 <p>Baryon Labs (바리온랩스, "we") explains here how the iPhone and Android app "Slime - Voice Secretary"
 (the "app") handles personal information. This policy covers the public app from the App Store and
 Google Play.</p>
-<p class="muted">Effective: [public launch date]</p>
+<p class="muted">Effective: 2026-12-08</p>
 <h2>1. In short</h2>
 <ul>
 <li>Conversations are processed <strong>on your phone</strong>. The phone's own speech recognition turns your voice into
-  text, and a language model downloaded to the phone answers. Your conversations, voice, photos, contacts and
-  vault are never sent to our servers, and we cannot see them.</li>
-<li>There is no sign-up. We do not ask for your name, email address or phone number.</li>
+  text, and a language model downloaded to the phone answers. Your conversations and voice are never sent to our
+  servers, and we cannot see them.</li>
+<li>There is no sign-up. We do not ask for your name, email address or phone number. The app does not use your
+  location, photos or contacts.</li>
 <li>We receive only <strong>crash reports</strong> (Firebase Crashlytics) and, if you agree, <strong>anonymous usage statistics</strong>
   (Firebase Analytics). Neither contains your conversations, and you can turn both off in settings.</li>
 <li>No ads, no advertising identifiers, and we never sell your information.</li>
@@ -47,23 +47,16 @@ Google Play.</p>
 <tr>
 <td>Crash reports</td>
 <td>Where the error happened (stack trace), time, app version, phone model and OS version, memory and storage state, a random per-install identifier (Firebase installation ID)</td>
-<td>When the app crashes or hits an error. Can be turned off in Settings › [Privacy] › Send crash reports</td>
+<td>When the app crashes or hits an error. On by default; turn off in Settings › Privacy › Send crash reports</td>
 <td>Finding and fixing bugs</td>
 <td>Google (Firebase Crashlytics)</td>
 </tr>
 <tr>
 <td>Usage statistics</td>
 <td>A random per-install identifier (app instance ID), names of screens and features used (such as "call started", "model downloaded"), first-open and session times and length, app version, phone model and OS version, language, country and region estimated from the IP address (the IP address itself is not stored)</td>
-<td><strong>Only if you agree.</strong> Can be changed any time in settings</td>
+<td><strong>Only if you agree.</strong> Off by default; change any time in Settings › Privacy › Send usage statistics</td>
 <td>Learning which features are used, to improve the app</td>
 <td>Google (Firebase Analytics)</td>
-</tr>
-<tr>
-<td>Approximate location [only if weather stays in phase 1]</td>
-<td>Latitude and longitude rounded to about 1 km</td>
-<td>Only when you ask for something that needs it, such as "weather here", while you use the app</td>
-<td>Weather lookup</td>
-<td>Sent directly to the weather service Open-Meteo; we do not receive it</td>
 </tr>
 <tr>
 <td>Model download</td>
@@ -74,9 +67,9 @@ Google Play.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Crash reports and usage statistics <strong>never include conversation content, audio, photos, contacts, location
-coordinates or vault values.</strong> We do not give Firebase your name or any account, and we turn off advertising-ID
-collection (IDFA and the Android advertising ID), Google signals and ads personalisation.</p>
+<p>Crash reports and usage statistics <strong>never include conversation content, audio or vault values.</strong> We do not give
+Firebase your name or any account, and we turn off advertising-ID collection (IDFA and the Android advertising
+ID), Google signals and ads personalisation.</p>
 <h2>3. What stays on your phone</h2>
 <p>The following is processed and stored only on the phone and is never sent to us or anyone else:</p>
 <ul>
@@ -84,12 +77,8 @@ collection (IDFA and the Android advertising ID), Google signals and ads persona
   on-device recognition only) and is not recorded.</li>
 <li><strong>Conversations</strong>: what you type and the answers, and the recent history (last 200 messages), encrypted with
   the Keychain (iPhone) or an Android Keystore key (Android).</li>
-<li><strong>Photos</strong>: a photo you choose is used on the phone only. [Confirm whether photos stay in phase 1]</li>
-<li><strong>Contacts</strong>: looked up on the phone only, for requests such as "call Mom". For a call or text, the phone or
-  messages app opens filled in and you press call or send yourself. The Android app asks for no contacts
-  permission and uses only the one person you pick.</li>
-<li><strong>Reminders and alarms</strong>: kept in the phone's notification system only.</li>
-<li><strong>Vault</strong>: kept in the Keychain or Keystore, bound to biometrics, never sent.</li>
+<li><strong>Vault</strong>: if you type a secret such as a password into the conversation, the app spots it and offers to keep it
+  in the vault. Vault values are kept in the Keychain or Keystore, bound to biometrics, and never sent.</li>
 <li><strong>On-device model</strong>: kept in the app's folder and excluded from backups.</li>
 <li><strong>App settings</strong>: if you use Android backup, the app's settings may be included in your Google backup; the
   encrypted conversation and vault cannot be read on another device.</li>
@@ -97,9 +86,6 @@ collection (IDFA and the Android advertising ID), Google signals and ads persona
 <p>Settings › Clear conversation deletes the conversation, and deleting the app deletes everything it stored.
 A file you create with Settings › Advanced › Export conversation is saved unencrypted where you choose and is
 never sent to us.</p>
-<p>[If "connect to a server" stays in the public app's advanced settings, add: If you enter the address of a
-server that you or your organisation runs, your voice, messages and photos go to that server and are handled
-under its operator's policy. We do not receive them.]</p>
 <h2>4. How long we keep it</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -132,27 +118,26 @@ a service provider (processor), in the United States and other countries where G
 the law of your country requires it (such as the UK or EU GDPR), these transfers rely on Google's data
 processing terms, including standard contractual clauses. Turning off crash reports and usage statistics stops
 these transfers; the rest of the app keeps working.</p>
-<p>Hugging Face (when you download a model) and [if weather stays] Open-Meteo receive only the usual connection
-data of a web request; we do not give them personal information.</p>
+<p>Hugging Face (when you download a model) receives only the usual connection data of a web request; we do not give
+it personal information.</p>
 <h2>7. Legal bases (UK, EU and similar laws)</h2>
 <ul>
 <li>Usage statistics: your consent, which you can withdraw in settings at any time.</li>
 <li>Crash reports: our legitimate interest in keeping the app working, balanced by the minimal data, the
-  90-day retention and the off switch. [Legal review: whether crash reporting also needs prior consent in
-  the UK/EU]</li>
+  90-day retention and the off switch.</li>
 <li>Support emails: answering your request.</li>
 </ul>
 <h2>8. Your rights</h2>
 <p>Depending on where you live, you can ask to access, correct or delete your information, object to or restrict
 its processing, receive a copy, and withdraw consent. Because there is no account, include the <strong>diagnostic ID</strong>
-shown in Settings › [Privacy] so we can find crash reports and statistics. Write to <a class="text-link" href="mailto:support@baryon.ai">support@baryon.ai</a> with
+shown in Settings › Privacy so we can find crash reports and statistics. Write to <a class="text-link" href="mailto:support@baryon.ai">support@baryon.ai</a> with
 "Privacy request" in the subject. We answer within 30 days (10 days in Korea). We do not discriminate against
 you for using these rights. You may also complain to your data protection authority (for example the UK ICO,
 your EU supervisory authority, or the Office of the Australian Information Commissioner).</p>
 <p>California residents: in the last 12 months we collected identifiers (random per-install IDs), internet or
 other electronic network activity (app interactions, crash data) and approximate geolocation derived from the IP
-address, for the purposes above. We do not sell or share personal information and do not use sensitive
-personal information.</p>
+address (country and region only), for the purposes above. We do not sell or share personal information and do
+not use sensitive personal information.</p>
 <h2>9. Security</h2>
 <p>Encryption in transit (HTTPS/TLS); conversations and vault encrypted on the phone; Firebase console access
 limited to named staff with two-factor authentication; the app keeps personal content out of logs and crash
@@ -161,8 +146,10 @@ reports.</p>
 <p>The app is for people aged 18 and over. We do not knowingly collect information from children (under 13 in the
 US, under 14 in Korea, or the age set by your country's law), and delete it if we learn of it.</p>
 <h2>11. Contact</h2>
-<p>Baryon Labs (바리온랩스), [registered address], Republic of Korea. Privacy officer: [name, title] ·
-[privacy@baryon.ai]. Support: <a class="text-link" href="mailto:support@baryon.ai">support@baryon.ai</a>.</p>
+<p>Baryon Labs (바리온랩스), Room L9040, Living-gwan, 66 Chungmin-ro, Songpa-gu, Seoul, Republic of Korea.
+Business registration number 776-12-02995. Privacy officer: 홍승우, Representative Director ·
++82-70-8633-9064 · <a class="text-link" href="mailto:support@baryon.ai">support@baryon.ai</a>. Support: <a class="text-link" href="mailto:support@baryon.ai">support@baryon.ai</a> (weekdays 10:00–18:00 Korea time, reply within
+2 business days).</p>
 <h2>12. Changes</h2>
 <p>We announce changes on this page and in the app at least 7 days before they take effect (30 days for changes
 that reduce your rights).</p>

@@ -10,7 +10,7 @@
 이 저장소가 공개 사이트의 원본입니다. 슬라임 개인정보 처리방침(`slime/privacy/`)과 지원(`slime/support/`)도 여기서 고칩니다. 비공개 저장소 baryon-ax에서는 자동으로 동기화하지 않습니다.
 
 - 문구를 고칠 때는 PR을 엽니다. `main`에 머지하면 게시됩니다.
-- `slime/public/`은 일반인용 공개판 슬라임의 개인정보 처리방침·이용약관·지원 초안(한국어, `en/` 영어)입니다. 오너·회사 서버용 `slime/privacy/`, `slime/support/`와 별개이며, 공개 전까지 홈에서 링크하지 않고 `noindex`, 사이트맵에서 뺍니다. 검토용 사본은 baryon-ax `docs/appstore/public/`에 있습니다.
+- `slime/public/`은 일반인용 공개판 슬라임의 개인정보 처리방침·이용약관·지원(한국어, `en/` 영어)입니다. 오너·회사 서버용 `slime/privacy/`, `slime/support/`와 별개이며, 공개 전까지 홈에서 링크하지 않고 `noindex`, 사이트맵에서 뺍니다. 문구 사본과 스토어 양식 답변은 baryon-ax `docs/appstore/public/`에 있습니다.
 - 빌드 단계는 없습니다. 루트의 정적 파일(HTML, `style.css`, `404.html`, `robots.txt`, `sitemap.xml`)을 그대로 내보냅니다.
 
 ## Cloudflare Pages로 옮기기
