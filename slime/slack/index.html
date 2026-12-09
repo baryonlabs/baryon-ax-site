@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Slack 연결 relay (docs/voice-app-slack.md). Slack sends the browser here after 허용 because Slack redirects only to
+  https and the secretary lives on the tailnet without https. This page holds no secret and stores nothing: it
+  forwards `code`, `state` and `error` to the secretary callback whose address is inside `state`
+  ("<nonce>.<base64url(callback url)>"), and only to a tailnet or private address with the callback path.
+  Published at https://baryon-ax.baryon.ai/slime/slack/ (repository baryon-ax-site, slime/slack/index.html).
+  No analytics on this page.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Slack 연결</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h1 style="font-size:1.4rem">Slack 연결</h1>
+<p id="message">비서로 돌아가는 중이에요…</p>
+<script>
+(function () {
+  var CALLBACK_PATH = "/v1/slack/oauth/callback";
+  var message = document.getElementById("message");
+  function fail(text) { message.textContent = text; }
+
+  function privateHost(host) {
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+    if (m) {
+      var a = +m[1], b = +m[2];
+      return (a === 100 && b >= 64 && b <= 127) || a === 10 || (a === 172 && b >= 16 && b <= 31) ||
+             (a === 192 && b === 168) || a === 127;
+    }
+    return host === "localhost" || host.indexOf(".") === -1 || /\.ts\.net$/.test(host);
+  }
+
+  var query = new URLSearchParams(location.search);
+  var state = query.get("state") || "";
+  var dot = state.indexOf(".");
+  // Take the code out of the address bar and history before anything else.
+  history.replaceState(null, "", location.pathname);
+  if (dot < 1) return fail("연결 정보가 없어요. 앱에서 Slack 연결을 다시 눌러 주세요.");
+  var target;
+  try {
+    var encoded = state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/");
+    while (encoded.length % 4) encoded += "=";
+    target = new URL(atob(encoded));
+  } catch (e) {
+    return fail("연결 정보가 올바르지 않아요. 앱에서 Slack 연결을 다시 눌러 주세요.");
+  }
+  if ((target.protocol !== "http:" && target.protocol !== "https:") || target.username || target.password ||
+      target.pathname !== CALLBACK_PATH || !privateHost(target.hostname)) {
+    return fail("이 연결은 비서 주소로 돌아갈 수 없어요.");
+  }
+  var out = new URLSearchParams();
+  ["code", "state", "error"].forEach(function (key) { if (query.get(key)) out.set(key, query.get(key)); });
+  message.textContent = "비서로 돌아가는 중이에요… 열리지 않으면 이 기기가 tailnet에 연결되어 있는지 확인해 주세요.";
+  location.replace(target.origin + CALLBACK_PATH + "?" + out.toString());
+})();
+</script>
+</body>
+</html>
