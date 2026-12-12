@@ -15,6 +15,18 @@ h1 { margin: 0; font-size: clamp(2.25rem, 6.5vw, 5.4rem); letter-spacing: -.06em
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; margin-block: 22px 10px; padding: 10px 22px; border-radius: 8px; background: #155649; color: white; font-weight: 700; text-decoration: none; }
 .button:hover { background: #0d4037; }
 .intro .start { color: #28483e; font-size: .95rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nav a, .footer a { display: inline-flex; align-items: center; min-height: 48px; }
+.button.secondary { margin-left: 8px; background: transparent; color: #155649; border: 2px solid #155649; }
+.button.secondary:hover { background: #cfe0d2; }
+.entrances { padding-block: 46px 28px; border-bottom: 1px solid #b9c9bd; }
+.entrances h2 { margin: 0 0 24px; font-size: 1.5rem; }
+.cards .entry { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-color: #9fb8a8; }
+.cards .entry h3 { margin: 0; font-size: 1.35rem; }
+.entry .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: auto; }
+.entry .button { margin-block: 6px 0; }
+.entry .actions > a:not(.button) { display: inline-flex; align-items: center; min-height: 48px; }
+.features + .features { padding-top: 0; }
 .features { padding-block: 46px 64px; }
 .features h2 { margin: 0 0 24px; font-size: 1.5rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -33,4 +45,10 @@ th, td { padding: 8px; border: 1px solid #b9c9bd; text-align: left; }
   .hero, .cards { grid-template-columns: 1fr; }
   .hero { padding-block: 44px; }
   .features { padding-block: 32px 44px; }
+  .entrances { padding-block: 32px 24px; }
+  .button.secondary { margin-left: 0; }
+  .intro .button { width: 100%; margin-block: 16px 0; }
+  .intro .button + .button { margin-top: 10px; }
+  .intro .start { margin-top: 12px; }
+  .entry .button { width: 100%; }
 }
