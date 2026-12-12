@@ -20,7 +20,7 @@
 <p>Baryon Labs (바리온랩스, "we") explains here how the iPhone and Android app "Slime - Voice Secretary"
 (the "app") handles personal information. This policy covers the public app from the App Store and
 Google Play.</p>
-<p class="muted">Effective: 2026-12-08</p>
+<p class="muted">Effective: 2026-12-13</p>
 <h2>1. In short</h2>
 <ul>
 <li>Conversations are processed <strong>on your phone</strong>. The phone's own speech recognition turns your voice into
@@ -28,8 +28,10 @@ Google Play.</p>
   servers, and we cannot see them.</li>
 <li>There is no sign-up. We do not ask for your name, email address or phone number. The app does not use your
   location, photos or contacts.</li>
-<li>We receive only <strong>crash reports</strong> (Firebase Crashlytics) and, if you agree, <strong>anonymous usage statistics</strong>
-  (Firebase Analytics). Neither contains your conversations, and you can turn both off in settings.</li>
+<li>We receive <strong>crash reports</strong> (Firebase Crashlytics), if you agree, <strong>anonymous usage statistics</strong>
+  (Firebase Analytics), and, if you use a referral link, Play install referral, or referral code, the <strong>referral
+  code and source</strong>. Crash reports and usage statistics can be turned off in settings. A referral is not sent
+  unless you use a referral route or enter a code.</li>
 <li>No ads, no advertising identifiers, and we never sell your information.</li>
 </ul>
 <h2>2. What we collect and why</h2>
@@ -60,10 +62,24 @@ Google Play.</p>
 </tr>
 <tr>
 <td>Model download</td>
-<td>The model file address; no personal information, but like any web request it carries connection data such as your IP address</td>
+<td>The model-file address and ordinary HTTPS connection metadata (such as an IP address). The model file itself has no personal information.</td>
 <td>When you press download</td>
 <td>Downloading the on-device model</td>
 <td>Hugging Face (huggingface.co)</td>
+</tr>
+<tr>
+<td>Referral-install attribution</td>
+<td>Referral code and source (app link, Play install referrer, install-page one-time handoff, or manual entry)</td>
+<td>When the app reports a referral it received or you entered</td>
+<td>Counting installs for each referral code</td>
+<td>Baryon Labs</td>
+</tr>
+<tr>
+<td>Install-page referral handoff</td>
+<td>A keyed hash made from the IP address the server sees for the connection, the phone type (Android or iPhone), and a referral code</td>
+<td>Only if you tap Install on the install page and then <strong>Confirm</strong> in the first-run notice</td>
+<td>Returning a referral code to the app once</td>
+<td>Baryon Labs</td>
 </tr>
 </tbody>
 </table></div>
@@ -92,13 +108,13 @@ settings.</p>
 <ul>
 <li>iPhone: microphone and speech recognition (chat and dictation, on-device recognition only), notifications and
   alarms (timers and alarms), Face ID (vault).</li>
-<li>Android: microphone and a microphone foreground service (a conversation that continues with the screen off),
-  notifications, exact alarms and full-screen notifications (alarms that ring on time and show over the lock
-  screen), a media-playback foreground service (alarm sound), start after reboot (setting alarms again after a
-  restart), vibration, biometrics (vault), internet and network state (model download, crash reports and usage
-  statistics).</li>
+<li>Android: notifications, exact alarms and full-screen notifications (alarms that ring on time and show over the
+  lock screen), a media-playback foreground service (alarm sound), start after reboot (setting alarms again after a
+  restart), vibration, biometrics (vault), internet and network state (model download, crash reports, usage
+  statistics and referral-install attribution).</li>
 </ul>
-<p>The app does not use location, camera or photos, contacts, phone or SMS permissions.</p>
+<p>The public Android app does not use microphone, location, camera or photos, contacts, phone, SMS, or notification-access
+permissions. It does not read or relay another app's notifications or text messages.</p>
 <p>Settings › Clear conversation deletes the conversation, and deleting the app deletes everything it stored.
 A file you create with Settings › Advanced › Export conversation is saved unencrypted where you choose and is
 never sent to us.</p>
@@ -120,11 +136,22 @@ never sent to us.</p>
 <td>2 months, then deleted automatically (Analytics retention set to 2 months)</td>
 </tr>
 <tr>
+<td>Referral code and source</td>
+<td>On the phone until you delete the app. On our server, only an aggregate per referral code remains; it is not linked to a particular person.</td>
+</tr>
+<tr>
+<td>Install-page referral handoff</td>
+<td>In server memory for at most 30 minutes; deleted immediately if claimed, otherwise when it expires.</td>
+</tr>
+<tr>
 <td>Support emails</td>
 <td>1 year after the request is closed, unless the law requires longer</td>
 </tr>
 </tbody>
 </table></div>
+<p>You can delete the referral code and source from the phone by deleting the app. Because the server's referral-install
+count is an aggregate that cannot identify or be linked back to an individual installation, we cannot find and delete a
+particular person's referral entry from it. You may send a privacy request using the contact below.</p>
 <h2>5. Sharing</h2>
 <p>We do not sell or share personal information, including for cross-context behavioural advertising. We disclose
 it only where the law requires.</p>
