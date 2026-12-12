@@ -32,7 +32,7 @@ Google Play.</p>
   (Firebase Analytics), and, if you use a referral link, Play install referral, or referral code, the <strong>referral
   code and source</strong>. Crash reports and usage statistics can be turned off in settings. A referral is not sent
   unless you use a referral route or enter a code.</li>
-<li>If you long-press an AI answer to report it, we preview the selected answer and reporting reason and ask for your
+<li>If the version of the app you use includes AI-answer reporting, long-pressing an AI answer previews the selected answer and reporting reason and asks for your
   consent before sending. Only if you agree, the form sends that answer, reason and consent indication; the server
   generates operational creation and expiry timestamps for limited support reviewers to improve safety. The form does
   not send your prompt, full conversation, account or device ID.</li>
@@ -86,7 +86,7 @@ Google Play.</p>
 <td>Baryon Labs</td>
 </tr>
 <tr>
-<td>AI-answer report</td>
+<td>AI-answer report (versions with this feature)</td>
 <td>One AI answer you selected, the reporting reason you selected, and your consent indication; the server generates operational creation/expiry timestamps</td>
 <td>Only after you long-press an answer, preview the contents, and tap <strong>Consent and send</strong></td>
 <td>Safety and quality review and improvement</td>
@@ -97,7 +97,7 @@ Google Play.</p>
 <p>Crash reports and usage statistics <strong>never include conversation content, audio or vault values.</strong> We do not give
 Firebase your name or any account, and we turn off advertising-ID collection (IDFA and the Android advertising
 ID), Google signals and ads personalisation.</p>
-<p>AI-answer reporting is optional. The report form sends only the answer and reason you selected and your consent
+<p>Where AI-answer reporting is included, it is optional. The report form sends only the answer and reason you selected and your consent
 indication; it does not send your prompt, full conversation, account, device identifier or diagnostic data. The server
 records operational creation and expiry timestamps. Only separately provisioned restricted support reviewers can
 access the live queue; ordinary organisation administrators, platform administrators and delegated users cannot grant
@@ -160,12 +160,12 @@ never sent to us.</p>
 <td>In server memory for at most 30 minutes; deleted immediately if claimed, otherwise when it expires.</td>
 </tr>
 <tr>
-<td>AI-answer report</td>
-<td>Deleted from the live review queue exactly 720 hours (30 days) after server creation. Expiry is checked at service startup, report reads and hourly.</td>
+<td>AI-answer report (versions with this feature)</td>
+<td>Expires from the accessible live moderation queue 720 hours (30 days) after server creation. Expired rows are removed automatically by the hourly cleanup and rechecked and removed before exposure on service startup, report reads, or recovery.</td>
 </tr>
 <tr>
 <td>Operational backups of AI-answer reports</td>
-<td>A copy made before expiry may remain in nightly GCS dumps for 35 days from backup creation plus a 7-day soft-delete period, or in GCP disk snapshots for 14 days. We do not use a WAL/PITR archive. On restore, expired reports are purged again before support review.</td>
+<td>A copy made before expiry may remain in a nightly GCS backup for 35 days from when that backup was made, then for a 7-day soft-delete period; a GCP disk-snapshot copy may remain for 14 days. We do not use a WAL/PITR archive. When a backup is restored, expired reports are removed again before support review can see them.</td>
 </tr>
 <tr>
 <td>Support emails</td>
@@ -173,7 +173,7 @@ never sent to us.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Deletion from the live queue at 30 days does not promise that every copy made in an earlier backup is gone that
+<p>Expiry from the accessible live queue at 30 days does not promise that every copy made in an earlier backup is gone that
 same day. Electronic files are irreversibly deleted after the retention periods above.</p>
 <p>You can delete the referral code and source from the phone by deleting the app. Because the server's referral-install
 count is an aggregate that cannot identify or be linked back to an individual installation, we cannot find and delete a
