@@ -33,8 +33,9 @@ Google Play.</p>
   code and source</strong>. Crash reports and usage statistics can be turned off in settings. A referral is not sent
   unless you use a referral route or enter a code.</li>
 <li>If you long-press an AI answer to report it, we preview the selected answer and reporting reason and ask for your
-  consent before sending. Only if you agree, limited support reviewers receive that answer, reason and operational
-  timestamps to improve safety; the report form does not send your prompt, full conversation, account or device ID.</li>
+  consent before sending. Only if you agree, the form sends that answer, reason and consent indication; the server
+  generates operational creation and expiry timestamps for limited support reviewers to improve safety. The form does
+  not send your prompt, full conversation, account or device ID.</li>
 <li>No ads, no advertising identifiers, and we never sell your information.</li>
 </ul>
 <h2>2. What we collect and why</h2>
@@ -86,7 +87,7 @@ Google Play.</p>
 </tr>
 <tr>
 <td>AI-answer report</td>
-<td>One AI answer you selected, the reporting reason you selected, and operational creation/expiry timestamps</td>
+<td>One AI answer you selected, the reporting reason you selected, and your consent indication; the server generates operational creation/expiry timestamps</td>
 <td>Only after you long-press an answer, preview the contents, and tap <strong>Consent and send</strong></td>
 <td>Safety and quality review and improvement</td>
 <td>Baryon Labs (restricted support reviewers)</td>
@@ -96,9 +97,11 @@ Google Play.</p>
 <p>Crash reports and usage statistics <strong>never include conversation content, audio or vault values.</strong> We do not give
 Firebase your name or any account, and we turn off advertising-ID collection (IDFA and the Android advertising
 ID), Google signals and ads personalisation.</p>
-<p>AI-answer reporting is optional. The report form sends only the answer you selected; it does not send your prompt,
-full conversation, account, device identifier or diagnostic data. Only restricted support reviewers can access the
-report queue.</p>
+<p>AI-answer reporting is optional. The report form sends only the answer and reason you selected and your consent
+indication; it does not send your prompt, full conversation, account, device identifier or diagnostic data. The server
+records operational creation and expiry timestamps. Only separately provisioned restricted support reviewers can
+access the live queue; ordinary organisation administrators, platform administrators and delegated users cannot grant
+that review access.</p>
 <h2>3. What stays on your phone</h2>
 <p>The following is processed and stored only on the phone and is never sent to us or anyone else:</p>
 <ul>
@@ -158,7 +161,11 @@ never sent to us.</p>
 </tr>
 <tr>
 <td>AI-answer report</td>
-<td>Deleted from the live review queue exactly 30 days after it is created. Existing backup or snapshot copies may remain for their applicable retention period.</td>
+<td>Deleted from the live review queue exactly 720 hours (30 days) after server creation. Expiry is checked at service startup, report reads and hourly.</td>
+</tr>
+<tr>
+<td>Operational backups of AI-answer reports</td>
+<td>A copy made before expiry may remain in nightly GCS dumps for 35 days from backup creation plus a 7-day soft-delete period, or in GCP disk snapshots for 14 days. We do not use a WAL/PITR archive. On restore, expired reports are purged again before support review.</td>
 </tr>
 <tr>
 <td>Support emails</td>
@@ -166,6 +173,8 @@ never sent to us.</p>
 </tr>
 </tbody>
 </table></div>
+<p>Deletion from the live queue at 30 days does not promise that every copy made in an earlier backup is gone that
+same day. Electronic files are irreversibly deleted after the retention periods above.</p>
 <p>You can delete the referral code and source from the phone by deleting the app. Because the server's referral-install
 count is an aggregate that cannot identify or be linked back to an individual installation, we cannot find and delete a
 particular person's referral entry from it. You may send a privacy request using the contact below.</p>
